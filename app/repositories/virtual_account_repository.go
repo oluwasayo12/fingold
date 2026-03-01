@@ -1,6 +1,8 @@
 package repositories
 
 import (
+	"fmt"
+
 	"github.com/goravel/fingold/app/models"
 	"github.com/goravel/framework/facades"
 )
@@ -17,10 +19,13 @@ func (r *VirtualAccountRepository) Create(va *models.VirtualAccount) error {
 }
 
 func (r *VirtualAccountRepository) FindByUserID(userID uint) (*models.VirtualAccount, error) {
-	var va models.VirtualAccount
-	err := facades.Orm().Query().Where("user_id", userID).First(&va)
+	var vas []models.VirtualAccount
+	err := facades.Orm().Query().Where("user_id = ?", userID).Get(&vas)
 	if err != nil {
 		return nil, err
 	}
-	return &va, nil
+	if len(vas) == 0 {
+		return nil, fmt.Errorf("record not found")
+	}
+	return &vas[0], nil
 }

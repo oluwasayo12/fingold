@@ -12,8 +12,8 @@ func (r *CreateLedgerEntriesTable) Signature() string {
 	return "2024_03_01_000004_create_ledger_entries_table"
 }
 
-func (r *CreateLedgerEntriesTable) Up() {
-	facades.Schema().Create("ledger_entries", func(table schema.Blueprint) {
+func (r *CreateLedgerEntriesTable) Up() error {
+	return facades.Schema().Create("ledger_entries", func(table schema.Blueprint) {
 		table.ID()
 		table.UnsignedBigInteger("transaction_id")
 		table.UnsignedBigInteger("ledger_account_id")
@@ -26,6 +26,6 @@ func (r *CreateLedgerEntriesTable) Up() {
 	})
 }
 
-func (r *CreateLedgerEntriesTable) Down() {
-	facades.Schema().DropIfExists("ledger_entries")
+func (r *CreateLedgerEntriesTable) Down() error {
+	return facades.Schema().DropIfExists("ledger_entries")
 }

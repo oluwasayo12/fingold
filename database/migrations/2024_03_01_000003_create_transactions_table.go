@@ -12,8 +12,8 @@ func (r *CreateTransactionsTable) Signature() string {
 	return "2024_03_01_000003_create_transactions_table"
 }
 
-func (r *CreateTransactionsTable) Up() {
-	facades.Schema().Create("transactions", func(table schema.Blueprint) {
+func (r *CreateTransactionsTable) Up() error {
+	return facades.Schema().Create("transactions", func(table schema.Blueprint) {
 		table.ID()
 		table.UnsignedBigInteger("user_id")
 		table.String("type") // DEPOSIT, WITHDRAWAL, TRANSFER
@@ -30,6 +30,6 @@ func (r *CreateTransactionsTable) Up() {
 	})
 }
 
-func (r *CreateTransactionsTable) Down() {
-	facades.Schema().DropIfExists("transactions")
+func (r *CreateTransactionsTable) Down() error {
+	return facades.Schema().DropIfExists("transactions")
 }

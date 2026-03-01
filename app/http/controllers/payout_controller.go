@@ -1,6 +1,8 @@
 package controllers
 
 import (
+	"time"
+
 	"github.com/goravel/fingold/app/models"
 	"github.com/goravel/fingold/app/repositories"
 	"github.com/goravel/fingold/app/services"
@@ -108,4 +110,16 @@ func (c *PayoutController) Initiate(ctx http.Context) http.Response {
 		"reference": ref,
 		"status":    status,
 	})
+}
+
+func (c *PayoutController) GetBanks(ctx http.Context) http.Response {
+	banks, err := facades.Cache().Remember("banks_list", 24*time.Hour, func() (any, error) {
+		return c.crayService.GetBanks()
+	})
+
+	if err != nil {
+		return ctx.Response().Json(http.StatusBadGateway, map[string]string{"error": "Failed to fetch banks"})
+	}
+
+	return ctx.Response().Json(http.StatusOK, banks)
 }

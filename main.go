@@ -20,6 +20,11 @@ func main() {
 	// Register Routes
 	routes.Api()
 
+	// Run Database Migrations
+	if err := facades.Artisan().Call("migrate"); err != nil {
+		facades.Log().Error("Migration Error: %v", err)
+	}
+
 	// Start the HTTP Server
 	go func() {
 		if err := facades.Route().Run(); err != nil {

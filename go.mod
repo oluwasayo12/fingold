@@ -3,9 +3,9 @@ module github.com/goravel/fingold
 go 1.25.4
 
 require (
-	github.com/goravel/framework v1.17.1
+	github.com/goravel/framework v1.17.0
 	github.com/goravel/gin v1.17.0
-	github.com/goravel/postgres v1.17.1
+	github.com/goravel/postgres v1.17.0
 	github.com/goravel/redis v1.17.0
 )
 

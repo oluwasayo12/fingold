@@ -70,7 +70,9 @@ func (provider *ConfigServiceProvider) Register(app foundation.Application) {
 				"sslmode":  "disable",
 			},
 		},
-		"migrations": "database/migrations",
+		"migrations": map[string]any{
+			"table": "migrations",
+		},
 	})
 	fmt.Printf("Database Config: %+v\n", config.Get("database"))
 

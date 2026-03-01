@@ -2,9 +2,11 @@ package services
 
 import (
 	"errors"
+	"fmt"
 
 	"github.com/goravel/fingold/app/models"
 	"github.com/goravel/fingold/app/repositories"
+	"github.com/goravel/framework/contracts/http"
 	"github.com/goravel/framework/facades"
 )
 
@@ -22,11 +24,15 @@ func NewAuthService() *AuthService {
 	}
 }
 
-func (s *AuthService) Register(fullName, email, password, bvn, nin string) (*models.User, string, error) {
+func (s *AuthService) Register(ctx http.Context, fullName, email, password, bvn, nin string) (*models.User, string, error) {
+	fmt.Printf("DEBUG: Registering user with email: %s\n", email)
 	// Check if user exists
-	_, err := s.userRepo.FindByEmail(email)
+	existingUser, err := s.userRepo.FindByEmail(email)
 	if err == nil {
+		fmt.Printf("DEBUG: Found existing user: ID=%d, Email=%s\n", existingUser.ID, existingUser.Email)
 		return nil, "", errors.New("user already exists")
+	} else {
+		fmt.Printf("DEBUG: User not found (err: %v)\n", err)
 	}
 
 	// Hash password
@@ -80,7 +86,7 @@ func (s *AuthService) Register(fullName, email, password, bvn, nin string) (*mod
 	}
 
 	// Generate Token
-	token, err := facades.Auth().Login(user)
+	token, err := facades.Auth(ctx).Login(user)
 	if err != nil {
 		return nil, "", err
 	}
@@ -111,7 +117,7 @@ func (s *AuthService) VerifyEmail(email, otp string) (*models.User, error) {
 	return user, nil
 }
 
-func (s *AuthService) Login(email, password string) (*models.User, string, error) {
+func (s *AuthService) Login(ctx http.Context, email, password string) (*models.User, string, error) {
 	user, err := s.userRepo.FindByEmail(email)
 	if err != nil {
 		return nil, "", errors.New("invalid credentials")
@@ -121,7 +127,7 @@ func (s *AuthService) Login(email, password string) (*models.User, string, error
 		return nil, "", errors.New("invalid credentials")
 	}
 
-	token, err := facades.Auth().Login(user)
+	token, err := facades.Auth(ctx).Login(user)
 	if err != nil {
 		return nil, "", err
 	}

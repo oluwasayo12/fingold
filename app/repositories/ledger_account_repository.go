@@ -1,6 +1,8 @@
 package repositories
 
 import (
+	"fmt"
+
 	"github.com/goravel/fingold/app/models"
 	"github.com/goravel/framework/facades"
 )
@@ -13,10 +15,13 @@ func NewLedgerAccountRepository() *LedgerAccountRepository {
 }
 
 func (r *LedgerAccountRepository) FindByWalletID(walletID uint) (*models.LedgerAccount, error) {
-	var account models.LedgerAccount
-	err := facades.Orm().Query().Where("wallet_id", walletID).First(&account)
+	var accounts []models.LedgerAccount
+	err := facades.Orm().Query().Where("wallet_id = ?", walletID).Get(&accounts)
 	if err != nil {
 		return nil, err
 	}
-	return &account, nil
+	if len(accounts) == 0 {
+		return nil, fmt.Errorf("record not found")
+	}
+	return &accounts[0], nil
 }

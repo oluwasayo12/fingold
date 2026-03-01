@@ -1,6 +1,8 @@
 package repositories
 
 import (
+	"fmt"
+
 	"github.com/goravel/fingold/app/models"
 	"github.com/goravel/framework/contracts/database/orm"
 	"github.com/goravel/framework/facades"
@@ -21,25 +23,31 @@ func (r *TransactionRepository) Create(tx orm.Query, transaction *models.Transac
 }
 
 func (r *TransactionRepository) FindByReference(ref string) (*models.Transaction, error) {
-	var transaction models.Transaction
-	err := facades.Orm().Query().Where("reference", ref).First(&transaction)
+	var transactions []models.Transaction
+	err := facades.Orm().Query().Where("reference = ?", ref).Get(&transactions)
 	if err != nil {
 		return nil, err
 	}
-	return &transaction, nil
+	if len(transactions) == 0 {
+		return nil, fmt.Errorf("record not found")
+	}
+	return &transactions[0], nil
 }
 
 func (r *TransactionRepository) FindByIdempotencyKey(key string) (*models.Transaction, error) {
-	var transaction models.Transaction
-	err := facades.Orm().Query().Where("idempotency_key", key).First(&transaction)
+	var transactions []models.Transaction
+	err := facades.Orm().Query().Where("idempotency_key = ?", key).Get(&transactions)
 	if err != nil {
 		return nil, err
 	}
-	return &transaction, nil
+	if len(transactions) == 0 {
+		return nil, fmt.Errorf("record not found")
+	}
+	return &transactions[0], nil
 }
 
 func (r *TransactionRepository) GetRecentByUserID(userID uint, limit int) ([]models.Transaction, error) {
 	var transactions []models.Transaction
-	err := facades.Orm().Query().Where("user_id", userID).Order("created_at desc").Limit(limit).Get(&transactions)
+	err := facades.Orm().Query().Where("user_id = ?", userID).Order("created_at desc").Limit(limit).Get(&transactions)
 	return transactions, err
 }

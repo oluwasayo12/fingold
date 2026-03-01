@@ -63,3 +63,17 @@ func (s *CrayService) InitiatePayout(accountNumber, bankCode string, amount floa
 		"reference": "PAY_" + accountNumber,
 	}, nil
 }
+
+func (s *CrayService) GetBanks() ([]map[string]string, error) {
+	// Call Cray API
+	// resp, err := facades.Http().Get("https://api.crayfi.com/v1/banks")
+
+	// Mock response
+	return []map[string]string{
+		{"code": "044", "name": "Access Bank"},
+		{"code": "058", "name": "Guaranty Trust Bank"},
+		{"code": "033", "name": "United Bank for Africa"},
+		{"code": "057", "name": "Zenith Bank"},
+		{"code": "011", "name": "First Bank of Nigeria"},
+	}, nil
+}

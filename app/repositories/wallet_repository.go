@@ -1,6 +1,8 @@
 package repositories
 
 import (
+	"fmt"
+
 	"github.com/goravel/fingold/app/models"
 	"github.com/goravel/framework/contracts/database/orm"
 	"github.com/goravel/framework/facades"
@@ -18,21 +20,27 @@ func (r *WalletRepository) Create(wallet *models.Wallet) error {
 }
 
 func (r *WalletRepository) FindByUserIDAndCurrency(userID uint, currency string) (*models.Wallet, error) {
-	var wallet models.Wallet
-	err := facades.Orm().Query().Where("user_id", userID).Where("currency", currency).First(&wallet)
+	var wallets []models.Wallet
+	err := facades.Orm().Query().Where("user_id = ?", userID).Where("currency = ?", currency).Get(&wallets)
 	if err != nil {
 		return nil, err
 	}
-	return &wallet, nil
+	if len(wallets) == 0 {
+		return nil, fmt.Errorf("record not found")
+	}
+	return &wallets[0], nil
 }
 
 func (r *WalletRepository) FindByID(id uint) (*models.Wallet, error) {
-	var wallet models.Wallet
-	err := facades.Orm().Query().Where("id", id).First(&wallet)
+	var wallets []models.Wallet
+	err := facades.Orm().Query().Where("id = ?", id).Get(&wallets)
 	if err != nil {
 		return nil, err
 	}
-	return &wallet, nil
+	if len(wallets) == 0 {
+		return nil, fmt.Errorf("record not found")
+	}
+	return &wallets[0], nil
 }
 
 func (r *WalletRepository) Update(tx orm.Query, wallet *models.Wallet) error {

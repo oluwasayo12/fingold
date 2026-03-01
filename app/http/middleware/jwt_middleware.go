@@ -7,8 +7,13 @@ import (
 
 func Auth() http.Middleware {
 	return func(ctx http.Context) {
-		// Ensure user is authenticated
-		if !facades.Auth(ctx).Check() {
+		token := ctx.Request().Header("Authorization")
+		if token == "" {
+			ctx.Request().AbortWithStatus(http.StatusUnauthorized)
+			return
+		}
+
+		if _, err := facades.Auth(ctx).Parse(token); err != nil {
 			ctx.Request().AbortWithStatus(http.StatusUnauthorized)
 			return
 		}

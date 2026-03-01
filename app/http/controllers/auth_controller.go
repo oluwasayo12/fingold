@@ -30,6 +30,7 @@ func (c *AuthController) Register(ctx http.Context) http.Response {
 	}
 
 	user, token, err := c.authService.Register(
+		ctx,
 		request.FullName,
 		request.Email,
 		request.Password,
@@ -54,7 +55,7 @@ func (c *AuthController) Login(ctx http.Context) http.Response {
 		return ctx.Response().Json(http.StatusBadRequest, map[string]string{"error": "email and password are required"})
 	}
 
-	user, token, err := c.authService.Login(email, password)
+	user, token, err := c.authService.Login(ctx, email, password)
 	if err != nil {
 		return ctx.Response().Json(http.StatusUnauthorized, map[string]string{"error": err.Error()})
 	}

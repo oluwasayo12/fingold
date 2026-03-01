@@ -101,6 +101,31 @@
 			"name": "Payout",
 			"item": [
 				{
+					"name": "Get Banks",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/payout/banks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"payout",
+								"banks"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Initiate Payout",
 					"request": {
 						"method": "POST",
@@ -131,6 +156,35 @@
 								"api",
 								"v1",
 								"payout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Transactions",
+			"item": [
+				{
+					"name": "Get Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/transactions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"transactions"
 							]
 						}
 					},

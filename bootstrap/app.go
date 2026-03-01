@@ -41,6 +41,7 @@ func Boot() {
 				&validation.ServiceProvider{},
 				&http.ServiceProvider{},
 				&providers.ConsoleServiceProvider{},
+				&providers.DatabaseServiceProvider{},
 				&providers.ViewServiceProvider{},
 				&gin.ServiceProvider{},
 				&postgres.ServiceProvider{},

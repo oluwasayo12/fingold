@@ -24,6 +24,7 @@ func Api() {
 			router.Post("auth/verify", authController.Verify)
 			
 			router.Get("dashboard", dashboardController.Index)
+			router.Get("payout/banks", payoutController.GetBanks)
 			router.Post("payout", payoutController.Initiate)
 			router.Get("transactions", transactionController.Index)
 		})

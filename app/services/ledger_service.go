@@ -73,7 +73,7 @@ func (s *LedgerService) CreateTransaction(userID uint, txType models.Transaction
 
 	// Find Wallet and Lock for Update
 	var wallet models.Wallet
-	if err := tx.LockForUpdate().Where("user_id", userID).Where("currency", currency).First(&wallet); err != nil {
+	if err := tx.LockForUpdate().Where("user_id = ?", userID).Where("currency = ?", currency).First(&wallet); err != nil {
 		tx.Rollback()
 		return nil, errors.New("wallet not found or locked")
 	}

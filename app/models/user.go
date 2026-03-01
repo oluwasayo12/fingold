@@ -15,10 +15,10 @@ type User struct {
 	Wallets       []Wallet
 }
 
-func (u *User) GetID() uint {
+func (u *User) GetID() any {
 	return u.ID
 }
 
-func (u *User) GetAuthIdentifier() string {
-	return u.Email
+func (u *User) GetAuthIdentifier() any {
+	return u.ID
 }

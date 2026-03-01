@@ -12,8 +12,8 @@ func (r *CreateVirtualAccountsTable) Signature() string {
 	return "2024_03_01_000005_create_virtual_accounts_table"
 }
 
-func (r *CreateVirtualAccountsTable) Up() {
-	facades.Schema().Create("virtual_accounts", func(table schema.Blueprint) {
+func (r *CreateVirtualAccountsTable) Up() error {
+	return facades.Schema().Create("virtual_accounts", func(table schema.Blueprint) {
 		table.ID()
 		table.UnsignedBigInteger("user_id")
 		table.String("account_number")
@@ -26,6 +26,6 @@ func (r *CreateVirtualAccountsTable) Up() {
 	})
 }
 
-func (r *CreateVirtualAccountsTable) Down() {
-	facades.Schema().DropIfExists("virtual_accounts")
+func (r *CreateVirtualAccountsTable) Down() error {
+	return facades.Schema().DropIfExists("virtual_accounts")
 }

@@ -12,8 +12,8 @@ func (r *CreateWalletsTable) Signature() string {
 	return "2024_03_01_000001_create_wallets_table"
 }
 
-func (r *CreateWalletsTable) Up() {
-	facades.Schema().Create("wallets", func(table schema.Blueprint) {
+func (r *CreateWalletsTable) Up() error {
+	return facades.Schema().Create("wallets", func(table schema.Blueprint) {
 		table.ID()
 		table.UnsignedBigInteger("user_id")
 		table.String("currency", 3)
@@ -24,6 +24,6 @@ func (r *CreateWalletsTable) Up() {
 	})
 }
 
-func (r *CreateWalletsTable) Down() {
-	facades.Schema().DropIfExists("wallets")
+func (r *CreateWalletsTable) Down() error {
+	return facades.Schema().DropIfExists("wallets")
 }
